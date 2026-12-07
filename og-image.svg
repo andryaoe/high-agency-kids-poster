@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#FDF6EC"/>
+  <rect x="20" y="20" width="1160" height="590" rx="26" fill="none" stroke="#E0CFEA" stroke-width="4" stroke-dasharray="10 8"/>
+  <rect x="56" y="64" width="320" height="40" rx="20" fill="#7C5CE6"/>
+  <text x="216" y="90" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="15" fill="#FFFFFF">POIDH BOUNTY • KIDS POSTER</text>
+
+  <text x="56" y="182" font-family="Arial, sans-serif" font-weight="900" font-size="60" fill="#3B334D">What Makes Kids</text>
+  <text x="56" y="252" font-family="Arial, sans-serif" font-weight="900" font-size="64" fill="#E04B6E">High Agency?</text>
+
+  <text x="56" y="316" font-family="Arial, sans-serif" font-weight="700" font-size="23" fill="#5D536E">
+    A printable 18×24&quot; storybook poster explaining
+    <tspan x="56" dy="32">George Mack’s www.highagency.com for kids!</tspan>
+  </text>
+
+  <rect x="56" y="416" width="210" height="46" rx="14" fill="#4695DE"/>
+  <text x="161" y="445" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="16" fill="#FFFFFF">Free 18×24&quot; PDF</text>
+
+  <rect x="282" y="416" width="230" height="46" rx="14" fill="#34A88F"/>
+  <text x="397" y="445" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="16" fill="#FFFFFF">300 DPI PNG + SVG</text>
+
+  <text x="56" y="544" font-family="Arial, sans-serif" font-weight="800" font-size="18" fill="#7D7391">Inspired by highagency.com • Built for the poidh bounty</text>
+
+  <g transform="translate(764, 36)">
+    <rect width="386" height="508" rx="20" fill="#FFFFFF" stroke="#E5D5C3" stroke-width="3"/>
+    <rect x="14" y="14" width="358" height="480" rx="14" fill="#FDF7EE"/>
+    <text x="193" y="56" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="22" fill="#7C5CE6">What Makes Kids</text>
+    <text x="193" y="84" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="22" fill="#E04B6E">High Agency?</text>
+    <rect x="30" y="106" width="156" height="90" rx="14" fill="#FFFDF9" stroke="#F4C7D2" stroke-width="2" stroke-dasharray="6 4"/>
+    <rect x="200" y="106" width="156" height="90" rx="14" fill="#FFFDF9" stroke="#BDDDF5" stroke-width="2" stroke-dasharray="6 4"/>
+    <rect x="30" y="210" width="326" height="84" rx="14" fill="#FFFDF9" stroke="#D9C8F2" stroke-width="2" stroke-dasharray="6 4"/>
+    <rect x="30" y="308" width="156" height="94" rx="14" fill="#FFFDF9" stroke="#BCE3D7" stroke-width="2" stroke-dasharray="6 4"/>
+    <rect x="200" y="308" width="156" height="94" rx="14" fill="#FFFDF9" stroke="#F4C7D2" stroke-width="2" stroke-dasharray="6 4"/>
+    <rect x="30" y="416" width="326" height="60" rx="14" fill="#FFF7DF" stroke="#F2D799" stroke-width="2"/>
+  </g>
+</svg>

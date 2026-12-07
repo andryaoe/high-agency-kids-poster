@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What Makes Kids High Agency? — Illustrated 18×24" Poster</title>
+  <meta name="description" content="A warm, storybook-style 18×24 inch illustrated poster translating George Mack's High Agency in 30 Minutes (highagency.com) for kids." />
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="What Makes Kids High Agency? — 18×24&quot; Kids Poster" />
+  <meta property="og:description" content="Free printable storybook-style 18×24&quot; poster explaining highagency.com for kids. Built for the poidh bounty." />
+  <meta property="og:image" content="./og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="What Makes Kids High Agency? — 18×24&quot; Kids Poster" />
+  <meta name="twitter:description" content="Free printable storybook poster translating George Mack's High Agency in 30 Minutes." />
+  <meta name="twitter:image" content="./og-image.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:ital,wght@0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+
+  <style>
+    :root {
+      --bg: #FDF6EC;
+      --ink: #3B334D;
+      --purple: #7C5CE6;
+      --pink: #EC5C7E;
+      --blue: #4695DE;
+      --teal: #34A88F;
+      --gold: #F5A623;
+      --muted: #665E78;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 12% 10%, #FFE9E3 0%, transparent 35%),
+                  radial-gradient(circle at 88% 12%, #E1F2FF 0%, transparent 38%),
+                  var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      padding: 20px 0;
+      border-bottom: 2px dashed rgba(124, 92, 230, 0.22);
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--purple);
+    }
+
+    .pill {
+      background: linear-gradient(180deg, #9173F5, #6B4AD6);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      box-shadow: 0 3px 10px rgba(107, 74, 214, 0.25);
+    }
+
+    .hero {
+      padding: 36px 0 52px;
+      display: grid;
+      grid-template-columns: 0.92fr 1.18fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; }
+    }
+
+    h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(2.2rem, 4.1vw, 3.25rem);
+      line-height: 1.08;
+      margin: 14px 0 14px;
+      color: var(--ink);
+    }
+
+    .lead {
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    button {
+      appearance: none;
+      border: none;
+      border-radius: 16px;
+      padding: 13px 20px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.94rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #fff;
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.04);
+    }
+
+    .btn-pink {
+      background: linear-gradient(180deg, #F47292, #E04B6E);
+      box-shadow: 0 5px 14px rgba(224, 75, 110, 0.3);
+    }
+
+    .btn-blue {
+      background: linear-gradient(180deg, #5BA8EE, #3983CA);
+      box-shadow: 0 5px 14px rgba(57, 131, 202, 0.3);
+    }
+
+    .btn-soft {
+      background: #FFFDF9;
+      color: var(--ink);
+      border: 2px solid #E5D6C6;
+      box-shadow: 0 4px 12px rgba(60, 45, 75, 0.08);
+    }
+
+    .status-note {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--purple);
+      min-height: 22px;
+    }
+
+    .summary-card {
+      margin-top: 22px;
+      background: #FFFDF9;
+      border: 2px dashed #DFC8E8;
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(100, 75, 120, 0.08);
+    }
+
+    .summary-card h3 {
+      font-family: 'Fredoka', sans-serif;
+      margin: 0 0 10px;
+      color: var(--purple);
+    }
+
+    .summary-card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .summary-card li { margin-bottom: 6px; }
+
+    .poster-frame {
+      background: #FFFFFF;
+      padding: 14px;
+      border-radius: 26px;
+      border: 2px solid #EFE3D5;
+      box-shadow: 0 18px 40px rgba(72, 54, 92, 0.14);
+    }
+
+    .poster-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 14px;
+    }
+
+    section {
+      padding: 36px 0;
+      border-top: 2px dashed rgba(124, 92, 230, 0.18);
+    }
+
+    .credit-banner {
+      background: linear-gradient(135deg, #F6EEFF 0%, #FFF3E8 100%);
+      border: 2px dashed #D7C2EF;
+      border-radius: 24px;
+      padding: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    footer {
+      padding: 34px 0 50px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    a { color: var(--purple); font-weight: 800; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <span>✨</span>
+        <span>High Agency Kids Poster</span>
+      </div>
+      <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+        <span class="pill">18 × 24" Storybook Edition</span>
+        <a href="https://www.highagency.com/" target="_blank" rel="noopener noreferrer" style="font-size:0.92rem;">Original Essay at highagency.com ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <div>
+        <span class="pill" style="background:linear-gradient(180deg, #F47292, #E04B6E);">Free Printable Bedroom Poster</span>
+        <h1>What Makes Kids High Agency?</h1>
+        <p class="lead">
+          A soft, colorful storybook poster translating every key lesson from
+          <a href="https://www.highagency.com/" target="_blank" rel="noopener noreferrer">George Mack’s High Agency in 30 Minutes</a>
+          into clear visual stories kids love!
+        </p>
+
+        <div class="btn-group">
+          <button id="btn-pdf" class="btn-pink">⬇ Print-Ready PDF (18×24″)</button>
+          <button id="btn-png" class="btn-blue">⬇ High-Res PNG (300 DPI)</button>
+          <button id="btn-svg" class="btn-soft">⬇ Original SVG File</button>
+        </div>
+        <div id="export-status" class="status-note">100% free to download, print, and hang in any child’s room!</div>
+
+        <div class="summary-card">
+          <h3>📖 Complete highagency.com Walkthrough Inside:</h3>
+          <ul>
+            <li><strong>You Are The Tap:</strong> Happening to life instead of waiting for the glass to fill.</li>
+            <li><strong>The High Agency Recipe (`+` formula):</strong> Clear Thinking + Bias to Action + Brave “No” Power.</li>
+            <li><strong>5 Brain Power-Ups:</strong> Physics only, Find a way, No “adults”, Be weird, Only NOW.</li>
+            <li><strong>Wilbur Wright’s True Story (`1 → 2 → 3 → 4`):</strong> Hurt teen → library bird books → bike-shop wings → flight!</li>
+            <li><strong>5 Mind Trap Monsters &amp; Keys:</strong> Vague, Midwit, Glue, What-If &amp; Mountain traps.</li>
+            <li><strong>4 Steps to Reality + Fun Facts:</strong> Moon (1969) vs. Suitcase Wheels (1970)!</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- MASTER SOFT PASTEL STORYBOOK POSTER SVG (18x24 ratio = 1800x2400) -->
+      <div class="poster-frame">
+        <svg id="poster-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 2400" width="1800" height="2400">
+          <defs>
+            <!-- Soft Atmospheric Background Glows -->
+            <radialGradient id="glowPeach" cx="15%" cy="12%" r="36%">
+              <stop offset="0%" stop-color="#FFDCD3" stop-opacity="0.75"/>
+              <stop offset="100%" stop-color="#FDF7EE" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="glowSky" cx="88%" cy="14%" r="38%">
+              <stop offset="0%" stop-color="#D4ECFF" stop-opacity="0.8"/>
+              <stop offset="100%" stop-color="#FDF7EE" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="glowLav" cx="20%" cy="56%" r="38%">
+              <stop offset="0%" stop-color="#EFE4FF" stop-opacity="0.65"/>
+              <stop offset="100%" stop-color="#FDF7EE" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="glowMint" cx="85%" cy="84%" r="35%">
+              <stop offset="0%" stop-color="#DCF8EC" stop-opacity="0.7"/>
+              <stop offset="100%" stop-color="#FDF7EE" stop-opacity="0"/>
+            </radialGradient>
+
+            <!-- Ribbon & Title Gradients -->
+            <linearGradient id="titlePurp" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#9A7BF7"/>
+              <stop offset="100%" stop-color="#6B46D4"/>
+            </linearGradient>
+            <linearGradient id="titlePink" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FF839B"/>
+              <stop offset="100%" stop-color="#E34B6F"/>
+            </linearGradient>
+            <linearGradient id="titleBlue" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#62B3FA"/>
+              <stop offset="100%" stop-color="#357AC2"/>
+            </linearGradient>
+
+            <linearGradient id="ribPink" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#F77B96"/>
+              <stop offset="100%" stop-color="#DE4C6E"/>
+            </linearGradient>
+            <linearGradient id="ribBlue" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#63ACED"/>
+              <stop offset="100%" stop-color="#3A83CB"/>
+            </linearGradient>
+            <linearGradient id="ribPurp" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#9776F2"/>
+              <stop offset="100%" stop-color="#6B4AD6"/>
+            </linearGradient>
+            <linearGradient id="ribTeal" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#4CC9B0"/>
+              <stop offset="100%" stop-color="#299680"/>
+            </linearGradient>
+            <linearGradient id="ribGold" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFD056"/>
+              <stop offset="100%" stop-color="#EDA124"/>
+            </linearGradient>
+
+            <!-- Skin & Mascot Gradients -->
+            <radialGradient id="skinGrad" cx="42%" cy="35%" r="60%">
+              <stop offset="0%" stop-color="#FFE1C8"/>
+              <stop offset="70%" stop-color="#F9C19B"/>
+              <stop offset="100%" stop-color="#EBAA81"/>
+            </radialGradient>
+            <radialGradient id="hairGrad" cx="40%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#7D4E34"/>
+              <stop offset="100%" stop-color="#4A2918"/>
+            </radialGradient>
+
+            <!-- Soft Card Drop Shadow -->
+            <filter id="softShadow" x="-8%" y="-8%" width="116%" height="120%">
+              <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#5C446E" flood-opacity="0.11"/>
+            </filter>
+            <filter id="titleShadow" x="-10%" y="-10%" width="120%" height="125%">
+              <feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#4A3566" flood-opacity="0.16"/>
+            </filter>
+
+            <style>
+              .display { font-family: 'Fredoka', 'Arial Rounded MT Bold', 'Trebuchet MS', sans-serif; font-weight: 700; }
+              .sans { font-family: 'Nunito', 'Trebuchet MS', Arial, sans-serif; }
+              .b700 { font-weight: 700; }
+              .b800 { font-weight: 800; }
+              .b900 { font-weight: 900; }
+              .italic { font-style: italic; }
+            </style>
+          </defs>
+
+          <!-- Warm Cream Canvas + Atmospheric Pastel Glows -->
+          <rect width="1800" height="2400" fill="#FDF7EE"/>
+          <rect width="1800" height="2400" fill="url(#glowPeach)"/>
+          <rect width="1800" height="2400" fill="url(#glowSky)"/>
+          <rect width="1800" height="2400" fill="url(#glowLav)"/>
+          <rect width="1800" height="2400" fill="url(#glowMint)"/>
+
+          <!-- Soft Outer Rounded Border -->
+          <rect x="28" y="28" width="1744" height="2344" rx="34" fill="none" stroke="#EEDFCF" stroke-width="4"/>
+
+          <!-- Floating Cute Pastel Hearts & Stars -->
+          <g opacity="0.9">
+            <path d="M475 74 C475 64 490 62 494 72 C498 62 513 64 513 74 C513 86 494 97 494 97 C494 97 475 86 475 74 Z" fill="#F47C98"/>
+            <path d="M1318 76 L1325 90 L1340 92 L1329 102 L1332 117 L1318 110 L1304 117 L1307 102 L1296 92 L1311 90 Z" fill="#FFC847"/>
+            <path d="M1374 218 L1379 228 L1390 230 L1382 237 L1384 248 L1374 242 L1364 248 L1366 237 L1358 230 L1369 228 Z" fill="#FFD15C"/>
+            <path d="M1402 1864 C1402 1856 1413 1854 1416 1862 C1419 1854 1430 1856 1430 1864 C1430 1873 1416 1882 1416 1882 C1416 1882 1402 1873 1402 1864 Z" fill="#F47C98"/>
+          </g>
+
+          <!-- ==================== TOP SPEECH BUBBLES ==================== -->
+          <!-- Left Speech Bubble -->
+          <g filter="url(#softShadow)">
+            <rect x="58" y="48" width="376" height="170" rx="28" fill="#FFFDF9" stroke="#EBDACE" stroke-width="2.5"/>
+            <path d="M220 218 L244 248 L264 218 Z" fill="#FFFDF9" stroke="#EBDACE" stroke-width="2.5"/>
+            <line x1="221" y1="218" x2="263" y2="218" stroke="#FFFDF9" stroke-width="4"/>
+          </g>
+          <text x="246" y="88" text-anchor="middle" class="sans b900" font-size="21" fill="#4A3F5B">Did you know?</text>
+          <text x="246" y="118" text-anchor="middle" class="sans b700" font-size="18.5" fill="#5D536E">
+            High Agency means happening
+            <tspan x="246" dy="25">to life instead of waiting for</tspan>
+            <tspan x="246" dy="25">life to happen to you!</tspan>
+          </text>
+          <path d="M396 188 C396 182 404 180 407 186 C410 180 418 182 418 188 C418 195 407 202 407 202 C407 202 396 195 396 188 Z" fill="#F47C98"/>
+
+          <!-- Right Speech Bubble -->
+          <g filter="url(#softShadow)">
+            <rect x="1366" y="48" width="376" height="170" rx="28" fill="#FFFDF9" stroke="#D9E6F2" stroke-width="2.5"/>
+            <path d="M1530 218 L1510 248 L1566 218 Z" fill="#FFFDF9" stroke="#D9E6F2" stroke-width="2.5"/>
+            <line x1="1529" y1="218" x2="1567" y2="218" stroke="#FFFDF9" stroke-width="4"/>
+          </g>
+          <text x="1554" y="88" text-anchor="middle" class="sans b900" font-size="20.5" fill="#4A3F5B">Let’s discover!</text>
+          <text x="1554" y="118" text-anchor="middle" class="sans b700" font-size="18.5" fill="#5D536E">
+            Fun secrets from
+            <tspan x="1554" dy="25">highagency.com to help you</tspan>
+            <tspan x="1554" dy="25">solve any puzzle!</tspan>
+          </text>
+          <path d="M1696 188 C1696 182 1704 180 1707 186 C1710 180 1718 182 1718 188 C1718 195 1707 202 1707 202 C1707 202 1696 195 1696 188 Z" fill="#F47C98"/>
+
+          <!-- ==================== CENTER PUFFY 3D TITLE ==================== -->
+          <g filter="url(#titleShadow)">
+            <text x="900" y="130" text-anchor="middle" class="display" font-size="88" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="16" stroke-linejoin="round">What Makes</text>
+            <text x="900" y="130" text-anchor="middle" class="display" font-size="88" fill="url(#titlePurp)">What Makes</text>
+
+            <text x="900" y="218" text-anchor="middle" class="display" font-size="96" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="16" stroke-linejoin="round">Kids Heroes</text>
+            <text x="900" y="218" text-anchor="middle" class="display" font-size="96" fill="url(#titlePink)">Kids Heroes</text>
+
+            <text x="900" y="306" text-anchor="middle" class="display" font-size="86" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="16" stroke-linejoin="round">With High Agency?</text>
+            <text x="900" y="306" text-anchor="middle" class="display" font-size="86" fill="url(#titleBlue)">With High Agency?</text>
+          </g>
+
+          <!-- Curved Purple Ribbon Subtitle -->
+          <g filter="url(#softShadow)">
+            <path d="M474 334 Q900 318 1326 334 L1312 372 L1326 406 Q900 390 474 406 L488 372 Z" fill="url(#ribPurp)"/>
+            <text x="900" y="362" text-anchor="middle" class="sans b800" font-size="21" fill="#FFFFFF">You don’t wait for the glass to fill —</text>
+            <text x="900" y="390" text-anchor="middle" class="sans b800" font-size="21" fill="#FFE885">you turn on the tap and make awesome things happen!</text>
+          </g>
+
+          <!-- ==================== LEFT CUTE CHIBI MASCOT (GIRL EXPLORER) ==================== -->
+          <g transform="translate(36, 224)" filter="url(#softShadow)">
+            <!-- Soft Back Hair -->
+            <ellipse cx="195" cy="186" rx="135" ry="118" fill="url(#hairGrad)"/>
+            <circle cx="88" cy="236" r="46" fill="#5A3420"/>
+            <circle cx="302" cy="236" r="46" fill="#5A3420"/>
+
+            <!-- Overall Body & Striped Shirt -->
+            <path d="M126 276 Q195 256 264 276 L278 386 Q195 404 112 386 Z" fill="#FFA69E"/>
+            <path d="M138 286 L252 286 L262 390 Q195 406 128 390 Z" fill="#5C8CE6"/>
+            <rect x="148" y="282" width="22" height="58" rx="6" fill="#4672CC"/>
+            <rect x="220" y="282" width="22" height="58" rx="6" fill="#4672CC"/>
+            <circle cx="159" cy="322" r="6" fill="#FFD15C"/>
+            <circle cx="231" cy="322" r="6" fill="#FFD15C"/>
+            <!-- Pocket -->
+            <path d="M168 338 L222 338 L220 368 Q195 380 170 368 Z" fill="#4672CC"/>
+
+            <!-- Cute Face -->
+            <ellipse cx="195" cy="188" rx="108" ry="96" fill="url(#skinGrad)"/>
+            <!-- Bangs & Hair Top -->
+            <path d="M88 178 Q112 96 195 94 Q278 96 302 178 Q265 130 226 148 Q195 122 158 148 Q120 132 88 178 Z" fill="url(#hairGrad)"/>
+            <!-- Polka-dot Pink Bow Headband -->
+            <path d="M98 134 Q142 74 224 88" fill="none" stroke="#F47C98" stroke-width="18" stroke-linecap="round"/>
+            <ellipse cx="114" cy="108" rx="28" ry="18" transform="rotate(-24 114 108)" fill="#FF7C98"/>
+            <ellipse cx="156" cy="92" rx="24" ry="16" transform="rotate(14 156 92)" fill="#FF7C98"/>
+            <circle cx="136" cy="100" r="11" fill="#F25678"/>
+            <circle cx="106" cy="104" r="4" fill="#FFD9E2"/><circle cx="162" cy="90" r="4" fill="#FFD9E2"/>
+
+            <!-- Glossy Big Eyes -->
+            <ellipse cx="150" cy="196" rx="22" ry="26" fill="#FFFFFF"/>
+            <ellipse cx="240" cy="196" rx="22" ry="26" fill="#FFFFFF"/>
+            <circle cx="152" cy="198" r="18" fill="#3B2314"/>
+            <circle cx="238" cy="198" r="18" fill="#3B2314"/>
+            <circle cx="152" cy="200" r="10" fill="#1F120A"/>
+            <circle cx="238" cy="200" r="10" fill="#1F120A"/>
+            <!-- Big + Small Eye Catchlights -->
+            <circle cx="145" cy="190" r="6.5" fill="#FFFFFF"/>
+            <circle cx="159" cy="206" r="3" fill="#FFFFFF"/>
+            <circle cx="231" cy="190" r="6.5" fill="#FFFFFF"/>
+            <circle cx="245" cy="206" r="3" fill="#FFFFFF"/>
+            <!-- Eyebrows & Rosy Cheeks -->
+            <path d="M130 164 Q150 154 170 164" fill="none" stroke="#4A2918" stroke-width="5" stroke-linecap="round"/>
+            <path d="M220 164 Q240 154 260 164" fill="none" stroke="#4A2918" stroke-width="5" stroke-linecap="round"/>
+            <ellipse cx="122" cy="224" rx="18" ry="10" fill="#FF8C9E" opacity="0.5"/>
+            <ellipse cx="268" cy="224" rx="18" ry="10" fill="#FF8C9E" opacity="0.5"/>
+            <!-- Big Happy Smile -->
+            <path d="M174 236 Q195 262 216 236 Z" fill="#D9536F"/>
+            <path d="M182 248 Q195 258 208 248" fill="#FF9AA8"/>
+
+            <!-- Left Hand Holding Magnifying Glass -->
+            <line x1="94" y1="362" x2="48" y2="410" stroke="#7D4E34" stroke-width="14" stroke-linecap="round"/>
+            <circle cx="116" cy="340" r="56" fill="#E6F4FF" stroke="#8592A6" stroke-width="12"/>
+            <circle cx="116" cy="340" r="34" fill="#FFF7D6" opacity="0.7"/>
+            <path d="M116 318 L122 332 L137 334 L126 344 L129 358 L116 351 L103 358 L106 344 L95 334 L110 332 Z" fill="#F5A623"/>
+
+            <!-- Right Hand Pointing Up with Bright Idea Bulb -->
+            <circle cx="312" cy="296" r="18" fill="url(#skinGrad)"/>
+            <circle cx="322" cy="238" r="28" fill="#FFE678" stroke="#F5A623" stroke-width="3"/>
+            <rect x="312" y="264" width="20" height="12" rx="4" fill="#94A3B8"/>
+          </g>
+
+          <!-- ==================== RIGHT TILTED POLAROID HERO CARD ("YOU ARE THE TAP") ==================== -->
+          <g transform="translate(1368, 240) rotate(5)" filter="url(#softShadow)">
+            <rect x="0" y="0" width="356" height="364" rx="22" fill="#FFFDF9" stroke="#E5D5C3" stroke-width="3"/>
+            <rect x="22" y="22" width="312" height="270" rx="14" fill="#DCF0FF"/>
+            <!-- Cute Brass Tap & Smiling Overflowing Glass Inside Polaroid -->
+            <rect x="190" y="64" width="136" height="26" rx="6" fill="#F5B335"/>
+            <path d="M190 64 Q130 64 130 122 L158 122 Q158 88 190 88 Z" fill="#F5B335"/>
+            <rect x="198" y="34" width="66" height="14" rx="7" fill="#F46B84"/>
+            <rect x="224" y="46" width="14" height="20" fill="#F46B84"/>
+            <!-- Water Stream -->
+            <path d="M135 122 Q132 165 140 202 L154 202 Q150 165 152 122 Z" fill="#4695DE"/>
+            <!-- Smiling Glass -->
+            <path d="M100 168 L188 168 L176 264 L112 264 Z" fill="#FFFFFF" stroke="#538AC4" stroke-width="4"/>
+            <path d="M104 184 L184 184 L174 260 L114 260 Z" fill="#5CC4AC"/>
+            <circle cx="132" cy="216" r="4.5" fill="#3B334D"/><circle cx="156" cy="216" r="4.5" fill="#3B334D"/>
+            <path d="M134 228 Q144 238 154 228" fill="none" stroke="#3B334D" stroke-width="3.5" stroke-linecap="round"/>
+            <!-- Polaroid Caption -->
+            <text x="178" y="328" text-anchor="middle" class="display" font-size="25" fill="#3B334D">You Are The Tap!</text>
+            <text x="178" y="350" text-anchor="middle" class="sans b700" font-size="14" fill="#6D637D">Clear • Brave • Unstoppable</text>
+            <circle cx="332" cy="26" r="12" fill="#F47C98"/>
+          </g>
+
+          <!-- ==================== CENTER INTRO CARD: WHAT IS HIGH AGENCY? ==================== -->
+          <g filter="url(#softShadow)">
+            <rect x="440" y="446" width="888" height="204" rx="26" fill="#FFFDF9" stroke="#C5DCF2" stroke-width="3" stroke-dasharray="8 6"/>
+            <rect x="466" y="424" width="356" height="44" rx="22" fill="url(#ribBlue)"/>
+            <text x="644" y="453" text-anchor="middle" class="display" font-size="24" fill="#FFFFFF">What Is High Agency?</text>
+          </g>
+          <text x="468" y="502" class="sans b700" font-size="20" fill="#4A3F5B">
+            Optimists see a glass half full. Pessimists see it half empty.
+            <tspan x="468" dy="29" class="sans b900" fill="#357AC2">High Agency kids ask: “Where is the tap? Let’s fill it up!”</tspan>
+            <tspan x="468" dy="29">It’s a superpower for finding solutions instead of excuses.</tspan>
+          </text>
+          <!-- Mini Glass Trio Diagram on Right of Intro Card -->
+          <g transform="translate(1070, 482)">
+            <rect x="0" y="0" width="230" height="142" rx="18" fill="#F3F8FE" stroke="#D5E5F5" stroke-width="2"/>
+            <!-- Half Full -->
+            <path d="M24 32 L58 32 L54 78 L28 78 Z" fill="#FFF" stroke="#7A96B5" stroke-width="2"/>
+            <path d="M26 55 L56 55 L53 76 L29 76 Z" fill="#9AC4EB"/>
+            <text x="41" y="96" text-anchor="middle" class="sans b700" font-size="12" fill="#64748B">Half Full</text>
+            <!-- Half Empty -->
+            <path d="M84 32 L118 32 L114 78 L88 78 Z" fill="#FFF" stroke="#7A96B5" stroke-width="2"/>
+            <path d="M86 58 L116 58 L113 76 L89 76 Z" fill="#CBD5E1"/>
+            <text x="101" y="96" text-anchor="middle" class="sans b700" font-size="12" fill="#64748B">Half Empty</text>
+            <!-- The Tap Hero -->
+            <path d="M150 28 L194 28 L188 78 L156 78 Z" fill="#FFF" stroke="#E04B6E" stroke-width="2.5"/>
+            <path d="M152 38 L192 38 L187 76 L157 76 Z" fill="#4CC9B0"/>
+            <text x="172" y="96" text-anchor="middle" class="sans b900" font-size="12.5" fill="#E04B6E">THE TAP!</text>
+            <text x="115" y="124" text-anchor="middle" class="sans b800" font-size="13" fill="#3B334D">Happen to life every day!</text>
+          </g>
+
+          <!-- ==================== MIDDLE ZONE 1: TWO PASTEL PANELS ==================== -->
+          <!-- LEFT PANEL: THE HIGH AGENCY RECIPE (+ EQUATION) -->
+          <g filter="url(#softShadow)">
+            <rect x="56" y="690" width="826" height="440" rx="28" fill="#FFFDF9" stroke="#F4C7D2" stroke-width="3" stroke-dasharray="8 6"/>
+            <rect x="242" y="668" width="454" height="46" rx="23" fill="url(#ribPink)"/>
+            <text x="469" y="698" text-anchor="middle" class="display" font-size="25" fill="#FFFFFF">The High Agency Tricycle Recipe</text>
+          </g>
+          <text x="469" y="744" text-anchor="middle" class="sans b700" font-size="19.5" fill="#5D536E">Just like a 3-wheel bike, you need ALL 3 ingredients to roll:</text>
+
+          <!-- Ingredient 1 -->
+          <circle cx="152" cy="832" r="56" fill="#E8F4FF" stroke="#C0DDF7" stroke-width="3"/>
+          <!-- Brain & Pencil Icon -->
+          <circle cx="144" cy="828" r="22" fill="#FF9EB5"/><circle cx="162" cy="828" r="22" fill="#FF9EB5"/>
+          <path d="M148 806 L174 846" stroke="#F5A623" stroke-width="7" stroke-linecap="round"/>
+          <text x="152" y="914" text-anchor="middle" class="display" font-size="20" fill="#3B334D">Clear Thinking</text>
+          <text x="152" y="938" text-anchor="middle" class="sans b700" font-size="15.5" fill="#665E78">Draw &amp; simplify</text>
+          <text x="152" y="958" text-anchor="middle" class="sans b700" font-size="15.5" fill="#665E78">messy puzzles</text>
+
+          <text x="242" y="844" text-anchor="middle" class="display" font-size="42" fill="#4695DE">+</text>
+
+          <!-- Ingredient 2 -->
+          <circle cx="332" cy="832" r="56" fill="#DCF8EC" stroke="#B2E8D1" stroke-width="3"/>
+          <!-- Rocket Icon -->
+          <path d="M332 794 Q352 820 344 854 L320 854 Q312 820 332 794 Z" fill="#F46B84"/>
+          <circle cx="332" cy="826" r="8" fill="#FFF"/>
+          <text x="332" y="914" text-anchor="middle" class="display" font-size="20" fill="#3B334D">Bias to Action</text>
+          <text x="332" y="938" text-anchor="middle" class="sans b700" font-size="15.5" fill="#665E78">Build &amp; test</text>
+          <text x="332" y="958" text-anchor="middle" class="sans b700" font-size="15.5" fill="#665E78">real experiments</text>
+
+          <text x="422" y="844" text-anchor="middle" class="display" font-size="42" fill="#4695DE">+</text>
+
+          <!-- Ingredient 3 -->
+          <circle cx="512" cy="832" r="56" fill="#F2E9FF" stroke="#D5C2F5" stroke-width="3"/>
+          <!-- Brave Megaphone / Shield -->
+          <path d="M492 832 L528 810 L528 854 Z" fill="#7C5CE6"/>
+          <rect x="486" y="826" width="12" height="14" rx="4" fill="#F5A623"/>
+          <text x="512" y="914" text-anchor="middle" class="display" font-size="20" fill="#3B334D">Brave “No”</text>
+          <text x="512" y="938" text-anchor="middle" class="sans b700" font-size="15.5" fill="#665E78">Don’t quit when</text>
+          <text x="512" y="958" text-anchor="middle" class="sans b700" font-size="15.5" fill="#665E78">folks doubt you</text>
+
+          <text x="604" y="844" text-anchor="middle" class="display" font-size="42" fill="#E04B6E">=</text>
+
+          <!-- Result -->
+          <circle cx="722" cy="832" r="62" fill="#FFF1C9" stroke="#F7CD6A" stroke-width="3.5"/>
+          <path d="M722 790 L733 814 L759 817 L740 835 L745 860 L722 848 L699 860 L704 835 L685 817 L711 814 Z" fill="#F5A623"/>
+          <text x="722" y="918" text-anchor="middle" class="display" font-size="21" fill="#E04B6E">High Agency</text>
+          <text x="722" y="942" text-anchor="middle" class="display" font-size="21" fill="#E04B6E">Hero!</text>
+
+          <!-- Bottom Pill Note -->
+          <rect x="88" y="996" width="762" height="104" rx="22" fill="#FFF3D9" stroke="#F3D69B" stroke-width="2.5"/>
+          <text x="444" y="1042" text-anchor="middle" class="sans b800" font-size="19.5" fill="#4A3F5B">
+            Remove just ONE wheel and the whole bike tips over!
+            <tspan x="444" dy="28" fill="#665E78">Think smart, act fast, and stay bravely curious.</tspan>
+          </text>
+          <path d="M792 1022 L799 1037 L815 1039 L803 1050 L806 1066 L792 1058 L778 1066 L781 1050 L769 1039 L785 1037 Z" fill="#FFC847"/>
+
+          <!-- RIGHT PANEL: 5 HIGH AGENCY POWER-UPS (SOFT PASTEL GRID) -->
+          <g filter="url(#softShadow)">
+            <rect x="914" y="690" width="828" height="440" rx="28" fill="#FFFDF9" stroke="#BDDDF5" stroke-width="3" stroke-dasharray="8 6"/>
+            <rect x="1100" y="668" width="456" height="46" rx="23" fill="url(#ribBlue)"/>
+            <text x="1328" y="698" text-anchor="middle" class="display" font-size="25" fill="#FFFFFF">5 Brain Power-Ups (Software)</text>
+          </g>
+          <text x="1328" y="744" text-anchor="middle" class="sans b700" font-size="19.5" fill="#5D536E">Install these 5 rules from highagency.com in your brain:</text>
+
+          <!-- Top 3 Mini Pastel Cards -->
+          <!-- Card 1 -->
+          <rect x="944" y="768" width="242" height="162" rx="20" fill="#FFF5F7" stroke="#F7C7D2" stroke-width="2"/>
+          <rect x="956" y="778" width="218" height="32" rx="12" fill="url(#ribPink)"/>
+          <text x="1065" y="800" text-anchor="middle" class="display" font-size="17" fill="#FFFFFF">1. Physics Only!</text>
+          <text x="1065" y="844" text-anchor="middle" class="sans b700" font-size="16.5" fill="#4A3F5B">
+            If a goal doesn’t break
+            <tspan x="1065" dy="23">gravity or physics,</tspan>
+            <tspan x="1065" dy="23" class="b900" fill="#E04B6E">it IS solvable!</tspan>
+          </text>
+
+          <!-- Card 2 -->
+          <rect x="1206" y="768" width="242" height="162" rx="20" fill="#F1F9FF" stroke="#BFE0F8" stroke-width="2"/>
+          <rect x="1218" y="778" width="218" height="32" rx="12" fill="url(#ribBlue)"/>
+          <text x="1327" y="800" text-anchor="middle" class="display" font-size="17" fill="#FFFFFF">2. Find a Way!</text>
+          <text x="1327" y="844" text-anchor="middle" class="sans b700" font-size="16.5" fill="#4A3F5B">
+            Never stop at “No way.”
+            <tspan x="1327" dy="23">Instead ask yourself:</tspan>
+            <tspan x="1327" dy="23" class="b900" fill="#357AC2">“HOW could we do it?”</tspan>
+          </text>
+
+          <!-- Card 3 -->
+          <rect x="1468" y="768" width="244" height="162" rx="20" fill="#F3FFF9" stroke="#BDECD7" stroke-width="2"/>
+          <rect x="1480" y="778" width="220" height="32" rx="12" fill="url(#ribTeal)"/>
+          <text x="1590" y="800" text-anchor="middle" class="display" font-size="17" fill="#FFFFFF">3. No “Adults”!</text>
+          <text x="1590" y="844" text-anchor="middle" class="sans b700" font-size="16.5" fill="#4A3F5B">
+            Grown-ups are still
+            <tspan x="1590" dy="23">learning too! You can</tspan>
+            <tspan x="1590" dy="23" class="b900" fill="#299680">solve big things now!</tspan>
+          </text>
+
+          <!-- Bottom 2 Wide Pastel Cards -->
+          <!-- Card 4 -->
+          <rect x="944" y="948" width="372" height="154" rx="20" fill="#F8F3FF" stroke="#DAC5F7" stroke-width="2"/>
+          <rect x="960" y="960" width="340" height="32" rx="12" fill="url(#ribPurp)"/>
+          <text x="1130" y="982" text-anchor="middle" class="display" font-size="17.5" fill="#FFFFFF">4. There’s No “Normal” — Be Weird!</text>
+          <text x="1130" y="1024" text-anchor="middle" class="sans b700" font-size="17" fill="#4A3F5B">
+            Blending in gets forgotten tomorrow.
+            <tspan x="1130" dy="24">Being boldly weird makes the best stories!</tspan>
+          </text>
+
+          <!-- Card 5 -->
+          <rect x="1338" y="948" width="374" height="154" rx="20" fill="#FFF9EB" stroke="#F4D79A" stroke-width="2"/>
+          <rect x="1354" y="960" width="342" height="32" rx="12" fill="url(#ribGold)"/>
+          <text x="1525" y="982" text-anchor="middle" class="display" font-size="17.5" fill="#3B334D">5. There Is Only Right NOW!</text>
+          <text x="1525" y="1024" text-anchor="middle" class="sans b700" font-size="17" fill="#4A3F5B">
+            Stop waiting for “someday.” Every real
+            <tspan x="1525" dy="24">adventure starts with one tiny step today!</tspan>
+          </text>
+
+          <!-- ==================== MIDDLE ZONE 2: WILBUR WRIGHT STORY (1 -> 2 -> 3 -> 4) ==================== -->
+          <g filter="url(#softShadow)">
+            <rect x="56" y="1172" width="1686" height="354" rx="28" fill="#FFFDF9" stroke="#D9C8F2" stroke-width="3" stroke-dasharray="8 6"/>
+            <rect x="546" y="1150" width="708" height="46" rx="23" fill="url(#ribPurp)"/>
+            <text x="900" y="1180" text-anchor="middle" class="display" font-size="25" fill="#FFFFFF">True Hero Story: How Wilbur Wright Learned to Fly!</text>
+          </g>
+          <text x="900" y="1224" text-anchor="middle" class="sans b700" font-size="19.5" fill="#5D536E">From injured teenager to the highest-agency inventor on Earth:</text>
+
+          <!-- Step 1 -->
+          <rect x="92" y="1248" width="346" height="252" rx="22" fill="#FFF6F7" stroke="#F4C7D2" stroke-width="2"/>
+          <circle cx="265" cy="1316" r="44" fill="#FFE2E8"/>
+          <rect x="228" y="1312" width="74" height="26" rx="8" fill="#62B3FA"/>
+          <circle cx="248" cy="1304" r="14" fill="url(#skinGrad)"/>
+          <text x="265" y="1390" text-anchor="middle" class="display" font-size="21" fill="#E04B6E">1. Stuck at Home (1885)</text>
+          <text x="265" y="1420" text-anchor="middle" class="sans b700" font-size="17" fill="#4A3F5B">
+            A sports injury shattered
+            <tspan x="265" dy="24">young Wilbur’s college plans.</tspan>
+            <tspan x="265" dy="24">Most people would quit!</tspan>
+          </text>
+
+          <text x="466" y="1384" text-anchor="middle" class="display" font-size="38" fill="#4695DE">➔</text>
+
+          <!-- Step 2 -->
+          <rect x="494" y="1248" width="346" height="252" rx="22" fill="#FFFBF0" stroke="#F3D69B" stroke-width="2"/>
+          <circle cx="667" cy="1316" r="44" fill="#FFF0C7"/>
+          <rect x="638" y="1318" width="58" height="16" rx="4" fill="#F46B84"/>
+          <path d="M642 1296 Q656 1284 667 1296 Q678 1284 692 1296" fill="none" stroke="#4A3F5B" stroke-width="4" stroke-linecap="round"/>
+          <text x="667" y="1390" text-anchor="middle" class="display" font-size="21" fill="#D98A16">2. Studied Birds</text>
+          <text x="667" y="1420" text-anchor="middle" class="sans b700" font-size="17" fill="#4A3F5B">
+            With NO internet, he wrote
+            <tspan x="667" dy="24">libraries for bird books &amp; saw</tspan>
+            <tspan x="667" dy="24">flying obeys physics!</tspan>
+          </text>
+
+          <text x="868" y="1384" text-anchor="middle" class="display" font-size="38" fill="#4695DE">➔</text>
+
+          <!-- Step 3 -->
+          <rect x="896" y="1248" width="346" height="252" rx="22" fill="#F3FFF9" stroke="#BDECD7" stroke-width="2"/>
+          <circle cx="1069" cy="1316" r="44" fill="#D6F7EA"/>
+          <path d="M1038 1326 L1094 1300 L1106 1316 L1048 1340 Z" fill="#F5B335"/>
+          <circle cx="1060" cy="1302" r="10" fill="none" stroke="#34A88F" stroke-width="4"/>
+          <text x="1069" y="1390" text-anchor="middle" class="display" font-size="21" fill="#299680">3. Built Bike-Shop Wings</text>
+          <text x="1069" y="1420" text-anchor="middle" class="sans b700" font-size="17" fill="#4A3F5B">
+            Wilbur &amp; Orville didn’t just
+            <tspan x="1069" dy="24">daydream—they built &amp; tested</tspan>
+            <tspan x="1069" dy="24">gliders until they worked!</tspan>
+          </text>
+
+          <text x="1270" y="1384" text-anchor="middle" class="display" font-size="38" fill="#4695DE">➔</text>
+
+          <!-- Step 4 -->
+          <rect x="1298" y="1248" width="408" height="252" rx="22" fill="#F2F8FF" stroke="#BDDDF5" stroke-width="2"/>
+          <circle cx="1502" cy="1316" r="44" fill="#D9EEFF"/>
+          <!-- Biplane -->
+          <path d="M1462 1322 L1528 1304 L1546 1314 L1476 1334 Z" fill="#F46B84"/>
+          <path d="M1466 1306 L1532 1288 L1550 1298 L1480 1318 Z" fill="#FFD056"/>
+          <text x="1502" y="1390" text-anchor="middle" class="display" font-size="21" fill="#357AC2">4. They Flew! (1903)</text>
+          <text x="1502" y="1420" text-anchor="middle" class="sans b700" font-size="17" fill="#4A3F5B">
+            “Experts” said flight would take
+            <tspan x="1502" dy="24">1 million years! Wilbur &amp; Orville</tspan>
+            <tspan x="1502" dy="24">ignored them &amp; flew in 4 years!</tspan>
+          </text>
+
+          <!-- ==================== LOWER ZONE: MIND TRAPS & REALITY QUEST ==================== -->
+          <!-- LEFT PANEL: 5 MIND TRAP MONSTERS & GOLDEN KEYS -->
+          <g filter="url(#softShadow)">
+            <rect x="56" y="1568" width="826" height="476" rx="28" fill="#FFFDF9" stroke="#BCE3D7" stroke-width="3" stroke-dasharray="8 6"/>
+            <rect x="242" y="1546" width="454" height="46" rx="23" fill="url(#ribTeal)"/>
+            <text x="469" y="1576" text-anchor="middle" class="display" font-size="25" fill="#FFFFFF">Escape 5 Mind Trap Monsters</text>
+          </g>
+          <text x="469" y="1620" text-anchor="middle" class="sans b700" font-size="18.5" fill="#5D536E">These traps live inside your thoughts—unlock them with each key:</text>
+
+          <!-- Trap Row 1 -->
+          <rect x="88" y="1638" width="762" height="70" rx="18" fill="#F4F8FC" stroke="#D5E3F2" stroke-width="2"/>
+          <circle cx="128" cy="1673" r="22" fill="#CBD5E1"/>
+          <circle cx="122" cy="1670" r="3" fill="#3B334D"/><circle cx="134" cy="1670" r="3" fill="#3B334D"/>
+          <text x="164" y="1669" class="display" font-size="18.5" fill="#3B334D">1. Vague Cloud</text>
+          <text x="164" y="1692" class="sans italic" font-size="15" fill="#665E78">“Everything feels fuzzy...”</text>
+          <rect x="448" y="1651" width="384" height="44" rx="14" fill="#FFF1C9" stroke="#F5CA69" stroke-width="2"/>
+          <text x="640" y="1679" text-anchor="middle" class="sans b900" font-size="16" fill="#3B334D">🗝️ Key: Draw or write it simply!</text>
+
+          <!-- Trap Row 2 -->
+          <rect x="88" y="1718" width="762" height="70" rx="18" fill="#FFF5F8" stroke="#F6CED8" stroke-width="2"/>
+          <circle cx="128" cy="1753" r="22" fill="#F9A8D4"/>
+          <circle cx="122" cy="1750" r="3" fill="#3B334D"/><circle cx="134" cy="1750" r="3" fill="#3B334D"/>
+          <text x="164" y="1749" class="display" font-size="18.5" fill="#3B334D">2. Midwit Robot</text>
+          <text x="164" y="1772" class="sans italic" font-size="15" fill="#665E78">“Needs 10 fancy tools first!”</text>
+          <rect x="448" y="1731" width="384" height="44" rx="14" fill="#FFF1C9" stroke="#F5CA69" stroke-width="2"/>
+          <text x="640" y="1759" text-anchor="middle" class="sans b900" font-size="16" fill="#3B334D">🗝️ Key: Pick the simplest step!</text>
+
+          <!-- Trap Row 3 -->
+          <rect x="88" y="1798" width="762" height="70" rx="18" fill="#F8F3FF" stroke="#DCCCF5" stroke-width="2"/>
+          <circle cx="128" cy="1833" r="22" fill="#C4B5FD"/>
+          <circle cx="122" cy="1830" r="3" fill="#3B334D"/><circle cx="134" cy="1830" r="3" fill="#3B334D"/>
+          <text x="164" y="1829" class="display" font-size="18.5" fill="#3B334D">3. Old-Habit Glue</text>
+          <text x="164" y="1852" class="sans italic" font-size="15" fill="#665E78">“We’ve always done it this way!”</text>
+          <rect x="448" y="1811" width="384" height="44" rx="14" fill="#FFF1C9" stroke="#F5CA69" stroke-width="2"/>
+          <text x="640" y="1839" text-anchor="middle" class="sans b900" font-size="16" fill="#3B334D">🗝️ Key: Look like an alien!</text>
+
+          <!-- Trap Row 4 -->
+          <rect x="88" y="1878" width="762" height="70" rx="18" fill="#F2FFF9" stroke="#C1EBDA" stroke-width="2"/>
+          <circle cx="128" cy="1913" r="22" fill="#6EE7B7"/>
+          <circle cx="122" cy="1910" r="3" fill="#3B334D"/><circle cx="134" cy="1910" r="3" fill="#3B334D"/>
+          <text x="164" y="1909" class="display" font-size="18.5" fill="#3B334D">4. What-If Loop</text>
+          <text x="164" y="1932" class="sans italic" font-size="15" fill="#665E78">“What if it goes wrong?!”</text>
+          <rect x="448" y="1891" width="384" height="44" rx="14" fill="#FFF1C9" stroke="#F5CA69" stroke-width="2"/>
+          <text x="640" y="1919" text-anchor="middle" class="sans b900" font-size="16" fill="#3B334D">🗝️ Key: Try a 5-minute test!</text>
+
+          <!-- Trap Row 5 -->
+          <rect x="88" y="1958" width="762" height="70" rx="18" fill="#FFF8EB" stroke="#F3D9AA" stroke-width="2"/>
+          <circle cx="128" cy="1993" r="22" fill="#FDBA74"/>
+          <circle cx="122" cy="1990" r="3" fill="#3B334D"/><circle cx="134" cy="1990" r="3" fill="#3B334D"/>
+          <text x="164" y="1989" class="display" font-size="18.5" fill="#3B334D">5. Giant Mountain</text>
+          <text x="164" y="2012" class="sans italic" font-size="15" fill="#665E78">“Way too big to ever finish!”</text>
+          <rect x="448" y="1971" width="384" height="44" rx="14" fill="#FFF1C9" stroke="#F5CA69" stroke-width="2"/>
+          <text x="640" y="1999" text-anchor="middle" class="sans b900" font-size="16" fill="#3B334D">🗝️ Key: Just play Level 1!</text>
+
+          <!-- RIGHT PANEL: TURN IDEAS INTO REALITY TODAY (4 STEPS) -->
+          <g filter="url(#softShadow)">
+            <rect x="914" y="1568" width="828" height="476" rx="28" fill="#FFFDF9" stroke="#F4C7D2" stroke-width="3" stroke-dasharray="8 6"/>
+            <rect x="1100" y="1546" width="456" height="46" rx="23" fill="url(#ribPink)"/>
+            <text x="1328" y="1576" text-anchor="middle" class="display" font-size="25" fill="#FFFFFF">Turn Ideas Into Reality Today!</text>
+          </g>
+          <text x="1328" y="1620" text-anchor="middle" class="sans b700" font-size="18.5" fill="#5D536E">Your 4-step High Agency adventure before bedtime:</text>
+
+          <!-- 2x2 Illustrated Step Grid -->
+          <!-- Step 1 -->
+          <rect x="946" y="1642" width="368" height="178" rx="22" fill="#FFF6F7" stroke="#F5C9D3" stroke-width="2"/>
+          <circle cx="1012" cy="1712" r="34" fill="#FFE0E7"/>
+          <circle cx="1008" cy="1708" r="14" fill="#FFF" stroke="#E04B6E" stroke-width="4"/>
+          <line x1="1018" y1="1718" x2="1030" y2="1730" stroke="#E04B6E" stroke-width="5" stroke-linecap="round"/>
+          <text x="1062" y="1692" class="display" font-size="21" fill="#E04B6E">1. Spot a Problem</text>
+          <text x="1062" y="1720" class="sans b700" font-size="16.5" fill="#4A3F5B">
+            Notice one small thing
+            <tspan x="1062" dy="22">around you that bugs</tspan>
+            <tspan x="1062" dy="22">you or feels clunky!</tspan>
+          </text>
+
+          <!-- Step 2 -->
+          <rect x="1340" y="1642" width="370" height="178" rx="22" fill="#F2F8FF" stroke="#C5E0F8" stroke-width="2"/>
+          <circle cx="1406" cy="1712" r="34" fill="#D8EDFF"/>
+          <circle cx="1406" cy="1712" r="18" fill="#4695DE"/>
+          <circle cx="1400" cy="1706" r="5" fill="#8CD4FF"/>
+          <text x="1456" y="1692" class="display" font-size="21" fill="#357AC2">2. Check Physics</text>
+          <text x="1456" y="1720" class="sans b700" font-size="16.5" fill="#4A3F5B">
+            Ask: “Does fixing this
+            <tspan x="1456" dy="22">break gravity?” No?</tspan>
+            <tspan x="1456" dy="22">Then there IS a way!</tspan>
+          </text>
+
+          <!-- Step 3 -->
+          <rect x="946" y="1844" width="368" height="178" rx="22" fill="#FFFBF0" stroke="#F4D79A" stroke-width="2"/>
+          <circle cx="1012" cy="1914" r="34" fill="#FFF0C7"/>
+          <rect x="998" y="1896" width="28" height="34" rx="4" fill="#FFF" stroke="#D98A16" stroke-width="3"/>
+          <line x1="1004" y1="1908" x2="1020" y2="1908" stroke="#D98A16" stroke-width="3"/>
+          <line x1="1004" y1="1918" x2="1016" y2="1918" stroke="#D98A16" stroke-width="3"/>
+          <text x="1062" y="1894" class="display" font-size="21" fill="#D98A16">3. Draw Step 1</text>
+          <text x="1062" y="1922" class="sans b700" font-size="16.5" fill="#4A3F5B">
+            Don’t keep ideas fuzzy!
+            <tspan x="1062" dy="22">Sketch a simple 1-step</tspan>
+            <tspan x="1062" dy="22">plan on paper!</tspan>
+          </text>
+
+          <!-- Step 4 -->
+          <rect x="1340" y="1844" width="370" height="178" rx="22" fill="#F2FFF9" stroke="#BDECD7" stroke-width="2"/>
+          <circle cx="1406" cy="1914" r="34" fill="#D6F7EA"/>
+          <path d="M1394 1916 L1404 1926 L1422 1902" fill="none" stroke="#299680" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="1456" y="1894" class="display" font-size="21" fill="#299680">4. Try It NOW!</text>
+          <text x="1456" y="1922" class="sans b700" font-size="16.5" fill="#4A3F5B">
+            Grab a friend or parent,
+            <tspan x="1456" dy="22">run a tiny test today,</tspan>
+            <tspan x="1456" dy="22">&amp; see what happens!</tspan>
+          </text>
+
+          <!-- ==================== BOTTOM ZONE: FUN FACTS + REMEMBER + WAVING MASCOT ==================== -->
+          <!-- Left Box: Fun Facts! -->
+          <g filter="url(#softShadow)">
+            <rect x="56" y="2080" width="826" height="232" rx="26" fill="#FFF7DF" stroke="#F2D799" stroke-width="2.5" stroke-dasharray="8 6"/>
+            <rect x="128" y="2060" width="234" height="42" rx="21" fill="url(#ribGold)"/>
+            <text x="245" y="2088" text-anchor="middle" class="display" font-size="23" fill="#3B334D">⭐ Fun Facts!</text>
+          </g>
+          <circle cx="104" cy="2142" r="18" fill="#D9EEFF"/>
+          <text x="104" y="2148" text-anchor="middle" font-size="18">🚀</text>
+          <text x="136" y="2148" class="sans b700" font-size="17.5" fill="#4A3F5B">Humans walked on the Moon (1969) BEFORE putting wheels on suitcases (1970)!</text>
+
+          <circle cx="104" cy="2200" r="18" fill="#FFE0E7"/>
+          <text x="104" y="2206" text-anchor="middle" font-size="18">💡</text>
+          <text x="136" y="2206" class="sans b700" font-size="17.5" fill="#4A3F5B">Louis Braille invented Braille reading dots at just 15 years old!</text>
+
+          <circle cx="104" cy="2258" r="18" fill="#D6F7EA"/>
+          <text x="104" y="2264" text-anchor="middle" font-size="18">🧭</text>
+          <text x="136" y="2264" class="sans b700" font-size="17.5" fill="#4A3F5B">You don’t have to be loud to be High Agency—just refuse to quit!</text>
+
+          <!-- Right Box: Remember This! + Waving Mascot -->
+          <g filter="url(#softShadow)">
+            <rect x="914" y="2080" width="828" height="232" rx="26" fill="#F7F1FF" stroke="#D9C6F3" stroke-width="2.5"/>
+            <rect x="1100" y="2060" width="290" height="42" rx="21" fill="url(#ribPurp)"/>
+            <text x="1245" y="2088" text-anchor="middle" class="display" font-size="23" fill="#FFFFFF">Remember This! 💜</text>
+          </g>
+          <text x="952" y="2152" class="sans b800" font-size="19.5" fill="#4A3F5B">
+            You are the tap, not the waiting glass!
+            <tspan x="952" dy="30" class="b700">Whenever a puzzle feels hard, think clearly,</tspan>
+            <tspan x="952" dy="30" class="b700">stay kind &amp; brave, and take one tiny step</tspan>
+            <tspan x="952" dy="30" class="b900" fill="#6B46D4">right NOW! You’ve got this! ✨</tspan>
+          </text>
+
+          <!-- Waving Cute Chibi Mascot on Bottom Right -->
+          <g transform="translate(1490, 2064)" filter="url(#softShadow)">
+            <ellipse cx="120" cy="126" rx="88" ry="82" fill="url(#hairGrad)"/>
+            <circle cx="54" cy="166" r="34" fill="#5A3420"/>
+            <circle cx="186" cy="166" r="34" fill="#5A3420"/>
+            <!-- Body -->
+            <path d="M74 188 Q120 174 166 188 L174 246 L66 246 Z" fill="#5C8CE6"/>
+            <path d="M90 184 L150 184 L150 246 L90 246 Z" fill="#FFA69E"/>
+            <!-- Waving Hand -->
+            <path d="M76 196 L34 156" stroke="url(#skinGrad)" stroke-width="18" stroke-linecap="round"/>
+            <circle cx="30" cy="150" r="14" fill="url(#skinGrad)"/>
+            <!-- Face -->
+            <ellipse cx="120" cy="126" rx="74" ry="68" fill="url(#skinGrad)"/>
+            <path d="M46 118 Q68 62 120 60 Q172 62 194 118 Q166 86 138 98 Q120 80 96 98 Q70 88 46 118 Z" fill="url(#hairGrad)"/>
+            <ellipse cx="70" cy="70" rx="20" ry="13" transform="rotate(-22 70 70)" fill="#FF7C98"/>
+            <ellipse cx="102" cy="60" rx="18" ry="12" transform="rotate(14 102 60)" fill="#FF7C98"/>
+            <circle cx="86" cy="64" r="8" fill="#F25678"/>
+            <!-- Happy Winking Eyes -->
+            <ellipse cx="90" cy="130" rx="14" ry="17" fill="#FFF"/>
+            <circle cx="91" cy="131" r="11" fill="#3B2314"/>
+            <circle cx="86" cy="125" r="4.5" fill="#FFF"/>
+            <path d="M136 132 Q150 120 164 132" fill="none" stroke="#3B2314" stroke-width="5" stroke-linecap="round"/>
+            <ellipse cx="72" cy="150" rx="12" ry="7" fill="#FF8C9E" opacity="0.5"/>
+            <ellipse cx="168" cy="150" rx="12" ry="7" fill="#FF8C9E" opacity="0.5"/>
+            <path d="M104 156 Q120 174 136 156 Z" fill="#D9536F"/>
+          </g>
+
+          <!-- Footer Credit -->
+          <text x="900" y="2354" text-anchor="middle" class="sans b700" font-size="16.5" fill="#7D7391">
+            Inspired by “High Agency in 30 Minutes” by George Mack (www.highagency.com)  •  18 × 24 in Print Edition  •  Free Kids Resource
+          </text>
+        </svg>
+      </div>
+    </div>
+
+    <section>
+      <div class="credit-banner">
+        <div>
+          <strong style="font-family:'Fredoka', sans-serif; font-size:1.25rem; display:block; margin-bottom:4px;">Open Source Design &amp; poidh Bounty Assets</strong>
+          <span>
+            Crediting <strong>George Mack</strong> (<a href="https://www.highagency.com/" target="_blank" rel="noopener noreferrer">highagency.com</a>). Built for the poidh kids poster bounty inspired by Austin Griffith &amp; Dan Elitzer.
+          </span>
+        </div>
+        <button id="btn-og" class="btn-pink">⬇ Export OG Image PNG (1200×630)</button>
+      </div>
+    </section>
+
+    <footer>
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px;">
+        <div><strong>What Makes Kids High Agency?</strong> • Based on <a href="https://www.highagency.com/" target="_blank" rel="noopener noreferrer">www.highagency.com</a></div>
+        <div>18 × 24 in print-ready vector poster • Free to share &amp; print</div>
+      </div>
+    </footer>
+  </main>
+
+ <script>
+    const statusEl = document.getElementById('export-status');
+    function setStatus(msg) { statusEl.textContent = msg; }
+
+    async function buildStandaloneSvgString(svgNode) {
+      const clone = svgNode.cloneNode(true);
+      clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+
+      try {
+        const cssUrl = 'https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:ital,wght@0,600;0,700;0,800;0,900;1,700&display=swap';
+        const cssResp = await fetch(cssUrl);
+        let cssText = await cssResp.text();
+        const fontUrls = [...cssText.matchAll(/url\((https:\/\/[^)]+)\)/g)].map(m => m[1]);
+
+        await Promise.all(fontUrls.map(async (url) => {
+          const resp = await fetch(url);
+          const blob = await resp.blob();
+          const dataUrl = await new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onloadend = () => resolve(reader.result);
+            reader.readAsDataURL(blob);
+          });
+          cssText = cssText.replace(url, dataUrl);
+        }));
+
+        const styleEl = clone.querySelector('style');
+        if (styleEl) styleEl.textContent = cssText + '\n' + styleEl.textContent;
+      } catch (e) {}
+
+      const serializer = new XMLSerializer();
+      return '<?xml version="1.0" encoding="UTF-8"?>\n' + serializer.serializeToString(clone);
+    }
+
+    async function renderSvgToCanvas(svgString, width, height) {
+      const svgBlob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(svgBlob);
+      try {
+        const img = await new Promise((resolve, reject) => {
+          const image = new Image();
+          image.onload = () => resolve(image);
+          image.onerror = () => reject(new Error('Failed to decode SVG image'));
+          image.src = url;
+        });
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, width, height);
+        return canvas;
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    function triggerDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    document.getElementById('btn-svg').addEventListener('click', async () => {
+      try {
+        setStatus('Preparing original vector SVG...');
+        const svgStr = await buildStandaloneSvgString(document.getElementById('poster-svg'));
+        triggerDownload(new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' }), 'high-agency-kids-storybook-18x24.svg');
+        setStatus('Downloaded original vector SVG!');
+      } catch (err) {
+        console.error(err);
+        setStatus('SVG export failed: ' + err.message);
+      }
+    });
+
+    document.getElementById('btn-png').addEventListener('click', async () => {
+      try {
+        setStatus('Rendering 5400 × 7200 px (300 DPI) PNG...');
+        const svgStr = await buildStandaloneSvgString(document.getElementById('poster-svg'));
+        let canvas, blob;
+        try {
+          canvas = await renderSvgToCanvas(svgStr, 5400, 7200);
+          blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
+        } catch {}
+        if (!blob) {
+          canvas = await renderSvgToCanvas(svgStr, 3600, 4800);
+          blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
+        }
+        if (!blob) throw new Error('Could not generate PNG blob');
+        triggerDownload(blob, 'high-agency-kids-storybook-18x24-300dpi.png');
+        setStatus(`Done! Downloaded ${canvas.width} × ${canvas.height} px print-ready PNG.`);
+      } catch (err) {
+        console.error(err);
+        setStatus('PNG export failed: ' + err.message);
+      }
+    });
+
+    document.getElementById('btn-pdf').addEventListener('click', async () => {
+      try {
+        if (!window.jspdf) {
+          setStatus('PDF library loading... click again in 2 seconds.');
+          return;
+        }
+        setStatus('Generating 18 × 24 inch print-ready PDF...');
+        const svgStr = await buildStandaloneSvgString(document.getElementById('poster-svg'));
+        const canvas = await renderSvgToCanvas(svgStr, 3600, 4800);
+        const imgData = canvas.toDataURL('image/png');
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({ orientation: 'portrait', unit: 'in', format: [18, 24] });
+        pdf.addImage(imgData, 'PNG', 0, 0, 18, 24, undefined, 'FAST');
+        pdf.save('high-agency-kids-storybook-18x24.pdf');
+        setStatus('Done! Downloaded 18 × 24 inch print-ready PDF.');
+      } catch (err) {
+        console.error(err);
+        setStatus('PDF export failed: ' + err.message);
+      }
+    });
+
+    document.getElementById('btn-og').addEventListener('click', async () => {
+      try {
+        setStatus('Rendering 1200 × 630 Open Graph PNG...');
+        const posterClone = document.getElementById('poster-svg').cloneNode(true);
+        posterClone.removeAttribute('id');
+        posterClone.setAttribute('x', '774');
+        posterClone.setAttribute('y', '46');
+        posterClone.setAttribute('width', '366');
+        posterClone.setAttribute('height', '488');
+
+        const ns = 'http://www.w3.org/2000/svg';
+        const ogRoot = document.createElementNS(ns, 'svg');
+        ogRoot.setAttribute('xmlns', ns);
+        ogRoot.setAttribute('viewBox', '0 0 1200 630');
+        ogRoot.setAttribute('width', '1200');
+        ogRoot.setAttribute('height', '630');
+
+        ogRoot.innerHTML = `
+          <style>
+            .og-display { font-family: 'Fredoka', 'Arial Rounded MT Bold', Arial, sans-serif; font-weight: 700; }
+            .og-sans { font-family: 'Nunito', 'Trebuchet MS', Arial, sans-serif; }
+          </style>
+          <rect width="1200" height="630" fill="#FDF6EC"/>
+          <rect x="20" y="20" width="1160" height="590" rx="26" fill="none" stroke="#E0CFEA" stroke-width="4" stroke-dasharray="10 8"/>
+          <rect x="56" y="64" width="320" height="40" rx="20" fill="#7C5CE6"/>
+          <text x="216" y="90" text-anchor="middle" class="og-sans" font-weight="900" font-size="15" fill="#FFFFFF">POIDH BOUNTY • KIDS POSTER</text>
+          <text x="56" y="182" class="og-display" font-size="60" fill="#3B334D">What Makes Kids</text>
+          <text x="56" y="252" class="og-display" font-size="64" fill="#E04B6E">High Agency?</text>
+          <text x="56" y="316" class="og-sans" font-weight="700" font-size="23" fill="#5D536E">
+            A printable 18×24" storybook poster explaining
+            <tspan x="56" dy="32">George Mack’s www.highagency.com for kids!</tspan>
+          </text>
+          <rect x="56" y="416" width="210" height="46" rx="14" fill="#4695DE"/>
+          <text x="161" y="445" text-anchor="middle" class="og-sans" font-weight="800" font-size="16" fill="#FFFFFF">Free 18×24" PDF</text>
+          <rect x="282" y="416" width="230" height="46" rx="14" fill="#34A88F"/>
+          <text x="397" y="445" text-anchor="middle" class="og-sans" font-weight="800" font-size="16" fill="#FFFFFF">300 DPI PNG + SVG</text>
+          <text x="56" y="544" class="og-sans" font-weight="800" font-size="18" fill="#7D7391">Inspired by highagency.com • Built for the poidh bounty</text>
+          <rect x="764" y="36" width="386" height="508" rx="20" fill="#FFFFFF" stroke="#E5D5C3" stroke-width="3"/>
+        `;
+        ogRoot.appendChild(posterClone);
+
+        const ogStr = await buildStandaloneSvgString(ogRoot);
+        const canvas = await renderSvgToCanvas(ogStr, 1200, 630);
+        const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
+        if (!blob) throw new Error('Canvas toBlob returned null');
+        triggerDownload(blob, 'og-image.png');
+        setStatus('Done! Downloaded og-image.png (1200 × 630)!');
+      } catch (err) {
+        console.error(err);
+        setStatus('OG export failed: ' + err.message);
+      }
+    });
+  </script>
+</body>
+</html>
